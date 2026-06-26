@@ -3,264 +3,267 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>💖 Предложение с отправкой</title>
+    <title>Предложение</title>
     <style>
-        /* (стили такие же, как в первом варианте — оставлю без изменений для краткости) */
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { min-height:100vh; display:flex; justify-content:center; align-items:center; background:linear-gradient(135deg,#fbc2eb,#a6c1ee); font-family:'Segoe UI',Roboto,sans-serif; padding:20px; }
-        .container { background:rgba(255,255,255,0.85); backdrop-filter:blur(8px); border-radius:40px; padding:40px 30px; max-width:500px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.2); text-align:center; transition:0.3s; position:relative; min-height:400px; display:flex; flex-direction:column; justify-content:center; }
-        h1 { font-size:2.4rem; color:#4a2c5e; margin-bottom:10px; }
-        p { font-size:1.2rem; color:#3d2a4b; margin-bottom:25px; line-height:1.6; }
-        .btn-group { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:10px; position:relative; }
-        .btn { padding:14px 40px; font-size:1.2rem; font-weight:600; border:none; border-radius:60px; cursor:pointer; transition:0.2s; box-shadow:0 4px 15px rgba(0,0,0,0.1); background:white; color:#4a2c5e; }
-        .btn-yes { background:#ff8a9b; color:white; }
-        .btn-yes:hover { transform:scale(1.05); box-shadow:0 8px 25px rgba(255,138,155,0.5); }
-        .btn-no { background:#b0b0b0; color:white; }
-        .btn-no:hover { background:#a0a0a0; }
-        .btn-next { background:#8b7bbd; color:white; padding:12px 50px; }
-        .btn-next:hover { transform:scale(1.05); box-shadow:0 8px 25px rgba(139,123,189,0.5); }
-        .btn-no-evil { background:#b0b0b0; color:white; position:absolute; transition:left 0.15s ease, top 0.15s ease; cursor:pointer; z-index:10; }
-        .response-box { margin-top:20px; padding:20px; background:rgba(255,255,255,0.6); border-radius:20px; font-size:1.5rem; font-weight:600; color:#4a2c5e; min-height:70px; display:flex; align-items:center; justify-content:center; border:2px dashed #c9b0d9; }
-        .hidden { display:none !important; }
-        .fade-in { animation:fadeIn 0.6s ease; }
-        @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
-        .btn-container { position:relative; height:80px; display:flex; justify-content:center; align-items:center; margin-top:10px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2c3e50; /* тёмный фон вместо розового */
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ecf0f1;
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #34495e;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: #bdc3c7;
+            color: #2c3e50;
+            margin: 5px;
+        }
+
+        .btn-yes {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.5);
+        }
+
+        .btn-next {
+            background: #2980b9;
+            color: white;
+            padding: 12px 50px;
+        }
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(41, 128, 185, 0.5);
+        }
+
+        .btn-no-evil {
+            background: #e74c3c;
+            color: white;
+            position: absolute;
+            transition: left 0.15s ease, top 0.15s ease;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .btn-container {
+            position: relative;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .response-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #95a5a6;
+        }
+
+        #finalMsg {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body>
 
 <div class="container" id="app">
-    <!-- Этап 1 -->
+    <!-- Шаг 1 -->
     <div id="step1" class="fade-in">
-        <h1>👋 Привет!</h1>
-        <p>Я долго думал, как сказать тебе это…<br />И вот, я решился. Ты для меня очень важна.</p>
-        <button class="btn btn-next" id="btnNext1">Дальше ➜</button>
+        <h1>👋 Привет</h1>
+        <p>Есть вопрос</p>
+        <button class="btn btn-next" id="btnNext">Дальше</button>
     </div>
 
-    <!-- Этап 2 -->
+    <!-- Шаг 2 -->
     <div id="step2" class="hidden fade-in">
-        <h1>🤔 Ты готова?</h1>
-        <p>Это важный вопрос, ответь честно 😊</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" id="btnReadyYes">Да</button>
-            <button class="btn btn-no" id="btnReadyNo">Нет</button>
-        </div>
-        <div id="responseReady" class="response-box hidden"></div>
-    </div>
-
-    <!-- Этап 3 -->
-    <div id="step3" class="hidden fade-in">
-        <h1>💕 Давай встречаться?</h1>
-        <p>Нажми «Да» — и я буду самым счастливым!</p>
+        <h1>🤔 Давай встречаться?</h1>
+        <p>Ответь честно</p>
         <div class="btn-container" id="evilContainer">
-            <button class="btn btn-yes" id="btnFinalYes">Да ❤️</button>
-            <button class="btn btn-no-evil" id="btnFinalNo">Нет</button>
+            <button class="btn btn-yes" id="btnYes">Да</button>
+            <button class="btn btn-no-evil" id="btnNo">Нет</button>
         </div>
-        <div id="responseFinal" class="response-box hidden"></div>
+        <div id="response" class="response-box hidden"></div>
     </div>
 
-    <!-- Финал -->
+    <!-- Шаг 3: Финал -->
     <div id="finalScreen" class="hidden fade-in">
-        <h1 id="finalTitle">🎉</h1>
-        <p id="finalMessage"></p>
-        <button class="btn btn-next" id="btnReset">🔄 Начать сначала</button>
+        <h1>😏 Ну ок</h1>
+        <p id="finalMsg">Я в ахуе, но мне приятно</p>
+        <button class="btn btn-next" id="btnReset">Начать сначала</button>
     </div>
 </div>
 
-<!-- Скрытая форма для отправки на email (Formspree) -->
+<!-- Форма отправки -->
 <form id="resultForm" action="https://formspree.io/f/maqgowqo" method="POST" style="display:none;">
     <input type="hidden" name="answer" id="answerField" value="">
 </form>
 
 <script>
     (function() {
-        // ---- Настройка: твой Formspree-эндпоинт ----
-        const FORM_ACTION = 'https://formspree.io/f/ВАШ_КЛЮЧ'; // замени на свой
-
-        const app = document.getElementById('app');
         const step1 = document.getElementById('step1');
         const step2 = document.getElementById('step2');
-        const step3 = document.getElementById('step3');
         const finalScreen = document.getElementById('finalScreen');
+        const responseBox = document.getElementById('response');
 
-        const responseReady = document.getElementById('responseReady');
-        const responseFinal = document.getElementById('responseFinal');
-        const finalTitle = document.getElementById('finalTitle');
-        const finalMessage = document.getElementById('finalMessage');
-
-        const btnNext1 = document.getElementById('btnNext1');
-        const btnReadyYes = document.getElementById('btnReadyYes');
-        const btnReadyNo = document.getElementById('btnReadyNo');
-        const btnFinalYes = document.getElementById('btnFinalYes');
-        const btnFinalNo = document.getElementById('btnFinalNo');
+        const btnNext = document.getElementById('btnNext');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
         const btnReset = document.getElementById('btnReset');
+        const finalMsg = document.getElementById('finalMsg');
 
         const evilContainer = document.getElementById('evilContainer');
-        let evilBtn = btnFinalNo;
         const resultForm = document.getElementById('resultForm');
         const answerField = document.getElementById('answerField');
 
-        // ---- Функция отправки результата ----
-        function sendResult(answerText) {
-            answerField.value = answerText;
-            // Отправляем форму асинхронно (чтобы не перезагружать страницу)
+        function sendResult(answer) {
+            answerField.value = answer;
             fetch(resultForm.action, {
                 method: 'POST',
                 body: new FormData(resultForm),
                 headers: { 'Accept': 'application/json' }
             })
-            .then(response => {
-                if (response.ok) {
-                    console.log('Ответ отправлен на почту:', answerText);
-                } else {
-                    console.warn('Не удалось отправить ответ');
-                }
-            })
-            .catch(err => console.error('Ошибка отправки:', err));
+            .then(() => console.log('Отправлено:', answer))
+            .catch(() => console.warn('Ошибка отправки'));
         }
 
-        // ---- Вспомогательные функции (показать шаг, финал, сброс) ----
-        function showStep(stepElement) {
-            [step1, step2, step3, finalScreen].forEach(el => el.classList.add('hidden'));
-            stepElement.classList.remove('hidden');
-            stepElement.style.animation = 'none';
+        function showStep(step) {
+            [step1, step2, finalScreen].forEach(el => el.classList.add('hidden'));
+            step.classList.remove('hidden');
+            step.style.animation = 'none';
             requestAnimationFrame(() => {
-                stepElement.style.animation = 'fadeIn 0.6s ease';
+                step.style.animation = 'fadeIn 0.5s ease';
             });
         }
 
-        function showFinal(title, message, answerForEmail) {
-            finalTitle.textContent = title;
-            finalMessage.textContent = message;
-            showStep(finalScreen);
-            if (answerForEmail) {
-                sendResult(answerForEmail);
-            }
-        }
-
-        function resetAll() {
-            responseReady.classList.add('hidden');
-            responseReady.textContent = '';
-            responseFinal.classList.add('hidden');
-            responseFinal.textContent = '';
-            evilBtn.style.position = 'absolute';
-            evilBtn.style.left = 'auto';
-            evilBtn.style.top = 'auto';
-            evilBtn.style.transform = 'none';
-            // Сброс disabled
-            btnReadyYes.disabled = false;
-            btnReadyNo.disabled = false;
-            btnFinalYes.disabled = false;
-            evilBtn.disabled = false;
-            showStep(step1);
-        }
-
-        // ---- Обработчики ----
-        btnNext1.addEventListener('click', () => showStep(step2));
-
-        btnReadyYes.addEventListener('click', () => {
-            showStep(step3);
-            evilBtn.style.position = 'absolute';
-            evilBtn.style.left = 'auto';
-            evilBtn.style.top = 'auto';
-            evilBtn.style.transform = 'none';
-        });
-
-        btnReadyNo.addEventListener('click', () => {
-            responseReady.classList.remove('hidden');
-            responseReady.textContent = '😔 Ну ладно...';
-            btnReadyYes.disabled = true;
-            btnReadyNo.disabled = true;
-            // Отправляем ответ "Нет" (этап "Ты готова?")
-            sendResult('Нет (на этапе "Ты готова?")');
-            setTimeout(() => {
-                showFinal('😌', 'Ну ладно, я понимаю...', 'Нет (финал)');
-            }, 1500);
-        });
-
-        // Убегающая кнопка
         function moveEvilBtn() {
             if (!evilContainer) return;
-            const containerRect = evilContainer.getBoundingClientRect();
-            const btnRect = evilBtn.getBoundingClientRect();
-            const btnW = btnRect.width || 80;
-            const btnH = btnRect.height || 50;
-            const padding = 10;
-            const maxX = containerRect.width - btnW - padding;
-            const maxY = containerRect.height - btnH - padding;
+            const rect = evilContainer.getBoundingClientRect();
+            const btnW = btnNo.offsetWidth || 80;
+            const btnH = btnNo.offsetHeight || 50;
+            const pad = 10;
+            const maxX = rect.width - btnW - pad;
+            const maxY = rect.height - btnH - pad;
             if (maxX <= 0 || maxY <= 0) return;
-            let newX = Math.random() * maxX;
-            let newY = Math.random() * maxY;
-            evilBtn.style.position = 'absolute';
-            evilBtn.style.left = newX + 'px';
-            evilBtn.style.top = newY + 'px';
+            btnNo.style.left = Math.random() * maxX + 'px';
+            btnNo.style.top = Math.random() * maxY + 'px';
         }
 
-        evilBtn.addEventListener('mouseover', moveEvilBtn);
-
-        evilBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            responseFinal.classList.remove('hidden');
-            responseFinal.textContent = '😔 Ну ладно...';
-            btnFinalYes.disabled = true;
-            evilBtn.disabled = true;
-            sendResult('Нет (на этапе "Давай встречаться?")');
-            setTimeout(() => {
-                showFinal('😌', 'Ну ладно, я понимаю...', 'Нет (финал)');
-            }, 1500);
+        btnNext.addEventListener('click', () => {
+            showStep(step2);
+            setTimeout(moveEvilBtn, 50);
         });
 
-        btnFinalYes.addEventListener('click', () => {
-            responseFinal.classList.remove('hidden');
-            responseFinal.textContent = '💖 Спасибо, очень приятно! 💖';
-            btnFinalYes.disabled = true;
-            evilBtn.disabled = true;
+        btnYes.addEventListener('click', () => {
             sendResult('Да!');
+            // финал с нужным текстом
+            finalMsg.textContent = 'Я в ахуе, но мне приятно';
+            showStep(finalScreen);
+        });
+
+        btnNo.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.close();
+            responseBox.classList.remove('hidden');
+            responseBox.textContent = 'Ну ладно...';
             setTimeout(() => {
-                showFinal('🎉', 'Ты сделала меня счастливым! ❤️', 'Да (финал)');
-            }, 1500);
+                window.close();
+                responseBox.textContent = 'Закрой вкладку, если не закрылась';
+            }, 1000);
         });
 
-        btnReset.addEventListener('click', resetAll);
+        btnNo.addEventListener('mouseover', moveEvilBtn);
 
-        // ---- Инициализация ----
-        resetAll();
-
-        // Наблюдатель за появлением step3 (чтобы кнопка сразу убежала)
-        const observer = new MutationObserver(() => {
-            if (!step3.classList.contains('hidden')) {
-                evilBtn.style.position = 'absolute';
-                evilBtn.style.left = 'auto';
-                evilBtn.style.top = 'auto';
-                setTimeout(moveEvilBtn, 100);
-            }
+        btnReset.addEventListener('click', () => {
+            responseBox.classList.add('hidden');
+            responseBox.textContent = '';
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = 'auto';
+            btnNo.style.top = 'auto';
+            showStep(step1);
         });
-        observer.observe(step3, { attributes: true, attributeFilter: ['class'] });
 
-        // Адаптация при ресайзе
         window.addEventListener('resize', () => {
-            if (!step3.classList.contains('hidden')) {
+            if (!step2.classList.contains('hidden')) {
                 moveEvilBtn();
             }
         });
 
-        // Переопределим resetAll для единообразия
-        const originalReset = resetAll;
-        resetAll = function() {
-            originalReset();
-            btnReadyYes.disabled = false;
-            btnReadyNo.disabled = false;
-            btnFinalYes.disabled = false;
-            evilBtn.disabled = false;
-            evilBtn.style.position = 'absolute';
-            evilBtn.style.left = 'auto';
-            evilBtn.style.top = 'auto';
-            evilBtn.style.transform = 'none';
-        };
-        window.resetAll = resetAll;
-        btnReset.removeEventListener('click', resetAll);
-        btnReset.addEventListener('click', resetAll);
-        resetAll();
+        showStep(step1);
     })();
 </script>
 
